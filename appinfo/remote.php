@@ -139,7 +139,7 @@ switch($_GET['action']){
 	case 'listattributes':
 		$tag = !empty($_GET['tag']) ? $_GET['tag'] : '';
 		$tagid = \OCA\meta_data\Tags::getTagID($tag, $user);
-		$ret['attributes'] =  (empty($tagid)||empty($attribute))?array():
+		$ret['attributes'] =  empty($tagid)?array():
 			\OCA\meta_data\Tags::searchKey($tagid, '%', $user);
 		break;
 	case 'addtag':
